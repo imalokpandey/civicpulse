@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  @apply bg-paper text-ink font-body antialiased;
+}
+
+/* Signature background: a faint engineering-drawing grid, used sparingly (hero + auth) */
+.blueprint-bg {
+  background-image: linear-gradient(#dde1e7 1px, transparent 1px),
+    linear-gradient(90deg, #dde1e7 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Inspection-stamp style badges for report status */
+.stamp {
+  @apply inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 font-mono text-xs uppercase tracking-wide;
+}
+
+:focus-visible {
+  outline: 2px solid #0e7c7b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
