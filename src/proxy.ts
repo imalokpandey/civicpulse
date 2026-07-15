@@ -7,7 +7,7 @@ import { AUTH_COOKIE, verifySession } from "@/lib/auth";
 const AUTHORITY_ONLY_PREFIXES = ["/dashboard/authority"];
 const AUTHENTICATED_ONLY_PREFIXES = ["/dashboard/citizen", "/reports/new"];
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get(AUTH_COOKIE)?.value;
   const session = await verifySession(token);
